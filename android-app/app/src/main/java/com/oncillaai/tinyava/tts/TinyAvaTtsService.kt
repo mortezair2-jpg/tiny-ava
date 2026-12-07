@@ -37,8 +37,11 @@ class TinyAvaTtsService : TextToSpeechService() {
     }
 
     override fun onCreate() {
-        super.onCreate()
+        // TextToSpeechService may call onLoadLanguage() from super.onCreate().
+        // Initialize the engine first so that callback cannot access an
+        // uninitialized lateinit property during service startup.
         engine = (application as TinyAvaApp).engine
+        super.onCreate()
         Thread { runCatching { engine.ensureLoaded() } }.start()
     }
 
