@@ -38,3 +38,5 @@ jobs:
           path: android-app/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
+
+# Build workflow for the TTS service initialization fix.
